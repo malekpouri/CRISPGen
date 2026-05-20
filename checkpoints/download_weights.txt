@@ -1,0 +1,72 @@
+CRISPGen Pre-trained Model Checkpoints
+=======================================
+
+The model checkpoint files are too large for standard Git hosting and are
+distributed separately. Download them before running any inference or
+training scripts.
+
+────────────────────────────────────────────────────────────────────────────
+FILE MANIFEST
+────────────────────────────────────────────────────────────────────────────
+
+  rl_v2_generator.pt               ~115 MB   Dual-Critic RL-optimized generator
+  on_target_critic.pt              ~  4 MB   OnTarget efficiency critic (MLP)
+  final_biomimetic_discriminator.pt ~ 22 MB  CrossAttention off-target discriminator
+  X_dnabert.npz                    ~ 48 MB   On-target DNABERT-2 embedding cache
+                                             (12,832 sequences × 768 dim)
+
+────────────────────────────────────────────────────────────────────────────
+DOWNLOAD LOCATIONS
+────────────────────────────────────────────────────────────────────────────
+
+  Hugging Face Hub (primary):
+    https://huggingface.co/malekpouri/CRISPGen-checkpoints
+
+  Zenodo (DOI-archived, citable):
+    https://zenodo.org/records/CRISPGen  [DOI to be assigned upon upload]
+
+────────────────────────────────────────────────────────────────────────────
+INSTALLATION
+────────────────────────────────────────────────────────────────────────────
+
+  # Option A — Hugging Face CLI
+  pip install huggingface_hub
+  python - <<'EOF'
+  from huggingface_hub import hf_hub_download
+  files = [
+      "rl_v2_generator.pt",
+      "on_target_critic.pt",
+      "final_biomimetic_discriminator.pt",
+      "X_dnabert.npz",
+  ]
+  for f in files:
+      hf_hub_download(repo_id="malekpouri/CRISPGen-checkpoints",
+                      filename=f, local_dir="checkpoints/")
+  EOF
+
+  # Option B — Direct wget (after Zenodo DOI is assigned)
+  wget -P checkpoints/ https://zenodo.org/records/CRISPGen/<file>
+
+────────────────────────────────────────────────────────────────────────────
+PLACEMENT
+────────────────────────────────────────────────────────────────────────────
+
+  Place all four files in this directory (checkpoints/) before running:
+
+    python mass_production_generator.py --total 1000 --batch 128
+    python train_reinforcement_loop_v2.py   # fine-tuning / retraining
+
+  The scripts resolve checkpoint paths relative to the repository root by
+  default. Override paths with the --generator, --critic, --discriminator,
+  and --embeddings CLI flags where available.
+
+────────────────────────────────────────────────────────────────────────────
+SHA-256 CHECKSUMS  (to be populated after upload)
+────────────────────────────────────────────────────────────────────────────
+
+  rl_v2_generator.pt                <sha256 pending>
+  on_target_critic.pt               <sha256 pending>
+  final_biomimetic_discriminator.pt <sha256 pending>
+  X_dnabert.npz                     <sha256 pending>
+
+────────────────────────────────────────────────────────────────────────────
