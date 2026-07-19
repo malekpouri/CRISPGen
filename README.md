@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/CRISPR-Cas9-brightgreen" alt="CRISPR-Cas9"/>
 </p>
 
-> **CRISPGen** is the first deep generative framework to resolve the on-target efficiency / off-target safety trade-off in CRISPR guide RNA design through end-to-end Dual-Critic Reinforcement Learning — synthesizing novel, intrinsically safe sgRNA sequences *de novo*, without exhaustive genomic enumeration.
+> **CRISPGen** is a deep generative framework that directly co-optimizes on-target efficiency and off-target safety in CRISPR guide RNA design through end-to-end Dual-Critic Reinforcement Learning — synthesizing novel sgRNA sequences *de novo*, without exhaustive genomic enumeration. On-target viability of the generated pool is corroborated by an independent external CRISPRon screen (see the manuscript's reward-saturation analysis).
 
 ---
 
@@ -151,11 +151,16 @@ git clone https://huggingface.co/zhihan1996/DNABERT-2-117M
 
 ### Inference — Generate 1,000 Optimized sgRNAs
 
+> **Note:** the four pre-trained checkpoints are **not** stored in this Git
+> repository (they exceed standard Git limits). Download them first from Hugging
+> Face or Zenodo — see [Model Weights & Data](#model-weights--data) and
+> `checkpoints/download_weights.txt` — then place them at the repository root.
+
 ```python
 import torch
 from mass_production_generator import load_models, generate_batch
 
-# Load pre-trained checkpoints
+# Load pre-trained checkpoints (download first — see "Model Weights & Data")
 generator, critic, discriminator = load_models(
     generator_path="rl_v2_generator.pt",
     critic_path="on_target_critic.pt",
@@ -239,26 +244,46 @@ CRISPGen/
 │   ├── fig8_kde_distribution_shift.png
 │   └── ...
 ├── report/
-│   ├── CRISPGen_Manuscript.md       # Full research manuscript
-│   ├── CRISPGen_Mass_Pool.csv       # Supplementary Dataset S2 (3M sequences)
-│   ├── crispgen_mass_sample_300k.csv        # 300k sub-sample
-│   ├── crispgen_mass_sample_300k_results.csv # CRISPRon scores (300k)
-│   └── crispgen_mass_sample_300k.fasta
-├── rl_v2_generator.pt               # Pre-trained RL generator checkpoint
-├── on_target_critic.pt              # Pre-trained OnTarget critic
-├── final_biomimetic_discriminator.pt # Pre-trained CrossAttention discriminator
-├── X_dnabert.npz                    # On-target DNABERT-2 embedding cache
+│   └── CRISPGen_Manuscript.md       # Full research manuscript
 ├── requirements.txt
 └── LICENSE
+
+# Hosted externally (NOT in this Git repo — download separately):
+#   rl_v2_generator.pt                 -> Hugging Face / Zenodo (see below)
+#   on_target_critic.pt                -> Hugging Face / Zenodo
+#   final_biomimetic_discriminator.pt  -> Hugging Face / Zenodo
+#   X_dnabert.npz                      -> Hugging Face / Zenodo
+#   CRISPGen_Mass_Pool.zip (Suppl. S2) -> Hugging Face datasets / Zenodo
 ```
+
+---
+
+## Model Weights & Data
+
+The pre-trained checkpoints and the 3M-sequence library are hosted externally
+(they are too large for standard Git hosting). All locations below are **live**,
+and SHA-256 checksums for every file are listed in
+`checkpoints/download_weights.txt`.
+
+| Artefact | Location |
+|---|---|
+| `rl_v2_generator.pt`, `on_target_critic.pt`, `final_biomimetic_discriminator.pt`, `X_dnabert.npz` | https://huggingface.co/malekpouri/CRISPGen-Checkpoints |
+| `CRISPGen_Mass_Pool.zip` (Supplementary Dataset S2, 3M sequences) | https://huggingface.co/datasets/malekpouri/CRISPGen-Checkpoints |
+| All of the above (archival, citable DOI) | https://zenodo.org/records/21428641 — **DOI: 10.5281/zenodo.21428641** |
+
+See `checkpoints/download_weights.txt` for one-line `huggingface_hub` / `wget`
+download commands and checksum verification.
 
 ---
 
 ## Supplementary Dataset S2
 
-The complete **3,000,000-sequence CRISPGen biosequence library** (`report/CRISPGen_Mass_Pool.csv`) is openly available in this repository as Supplementary Dataset S2.
+The complete **3,000,000-sequence CRISPGen biosequence library**
+(`CRISPGen_Mass_Pool.zip`) is hosted on the Hugging Face dataset repository and
+archived on Zenodo (see [Model Weights & Data](#model-weights--data)); it is **not**
+committed to this Git repository.
 
-- **Format:** CSV with columns `id`, `seq` (20-nt protospacer), `gc`, `eff` (f_φ), `disc` (f_θ), `reward`
+- **Format:** CSV (zipped) with columns `id`, `seq` (20-nt protospacer), `gc`, `eff` (f_φ), `disc` (f_θ), `reward`
 - **Uniqueness:** 91.53% (2,745,900 distinct sequences)
 - **External validation:** 300k sub-sample CRISPRon mean = 50.66/100, %≥50 = 57.4%
 - **Use case:** Filter by `reward ≥ 0.95` for RL-grade off-target suppression; filter by `gc` range for thermodynamic targeting
@@ -267,16 +292,27 @@ The complete **3,000,000-sequence CRISPGen biosequence library** (`report/CRISPG
 
 ## Citation
 
-If you use CRISPGen in your research, please cite:
+If you use CRISPGen in your research, please cite the manuscript and the archived
+software/data (Zenodo):
 
 ```bibtex
 @article{crispgen2026,
-  title   = {{CRISPGen}: A Deep Learning-Driven Generative Framework for
-             Optimal {CRISPR/Cas9} Guide {RNA} Design},
-  author  = {[Author Names]},
-  journal = {Bioinformatics},
+  title   = {{CRISPGen}: A Deep Generative Framework for Multi-Objective
+             {CRISPR/Cas9} Guide {RNA} Design via Conditional Latent Diffusion
+             and Dual-Critic Reinforcement Learning},
+  author  = {Malekpouri, Mohammad and Lotfi, Somayeh},
+  journal = {Computational Biology and Chemistry},
   year    = {2026},
-  url     = {https://github.com/malekpouri/CRISPGen}
+  note    = {Under review}
+}
+
+@dataset{crispgen_checkpoints_2026,
+  title     = {{CRISPGen}-Checkpoints: pre-trained models and 3M biosequence library},
+  author    = {Malekpouri, Mohammad and Lotfi, Somayeh},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.21428641},
+  url       = {https://doi.org/10.5281/zenodo.21428641}
 }
 ```
 

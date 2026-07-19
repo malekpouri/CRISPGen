@@ -2,34 +2,44 @@ CRISPGen Pre-trained Model Checkpoints
 =======================================
 
 The model checkpoint files are too large for standard Git hosting and are
-distributed separately. Download them before running any inference or
-training scripts.
+distributed via Hugging Face and archived on Zenodo. Download them before
+running any inference or training scripts. All locations below are LIVE and the
+listed SHA-256 checksums correspond to the published files.
 
 ────────────────────────────────────────────────────────────────────────────
 FILE MANIFEST
 ────────────────────────────────────────────────────────────────────────────
 
-  rl_v2_generator.pt               ~115 MB   Dual-Critic RL-optimized generator
-  on_target_critic.pt              ~  4 MB   OnTarget efficiency critic (MLP)
-  final_biomimetic_discriminator.pt ~ 22 MB  CrossAttention off-target discriminator
-  X_dnabert.npz                    ~ 48 MB   On-target DNABERT-2 embedding cache
-                                             (12,832 sequences × 768 dim)
+  rl_v2_generator.pt                140,195,051 B   Dual-Critic RL-optimized generator
+  on_target_critic.pt                 2,242,965 B   OnTarget efficiency critic (MLP)
+  final_biomimetic_discriminator.pt  22,611,765 B   CrossAttention off-target discriminator
+  X_dnabert.npz                      36,555,487 B   On-target DNABERT-2 embedding cache
+                                                    (12,832 sequences x 768 dim)
+  CRISPGen_Mass_Pool.zip             37,409,931 B   Supplementary Dataset S2:
+                                                    3,000,000-sequence master library
 
 ────────────────────────────────────────────────────────────────────────────
 DOWNLOAD LOCATIONS
 ────────────────────────────────────────────────────────────────────────────
 
-  Hugging Face Hub (primary):
-    https://huggingface.co/malekpouri/CRISPGen-checkpoints
+  Hugging Face Hub — model checkpoints (primary):
+    https://huggingface.co/malekpouri/CRISPGen-Checkpoints
+      rl_v2_generator.pt, on_target_critic.pt,
+      final_biomimetic_discriminator.pt, X_dnabert.npz
 
-  Zenodo (DOI-archived, citable):
-    https://zenodo.org/records/CRISPGen  [DOI to be assigned upon upload]
+  Hugging Face Hub — dataset (3M master library):
+    https://huggingface.co/datasets/malekpouri/CRISPGen-Checkpoints
+      CRISPGen_Mass_Pool.zip
+
+  Zenodo (DOI-archived, citable — all five files):
+    https://zenodo.org/records/21428641
+    DOI: 10.5281/zenodo.21428641
 
 ────────────────────────────────────────────────────────────────────────────
 INSTALLATION
 ────────────────────────────────────────────────────────────────────────────
 
-  # Option A — Hugging Face CLI
+  # Option A — Hugging Face CLI (model checkpoints)
   pip install huggingface_hub
   python - <<'EOF'
   from huggingface_hub import hf_hub_download
@@ -40,18 +50,26 @@ INSTALLATION
       "X_dnabert.npz",
   ]
   for f in files:
-      hf_hub_download(repo_id="malekpouri/CRISPGen-checkpoints",
+      hf_hub_download(repo_id="malekpouri/CRISPGen-Checkpoints",
                       filename=f, local_dir="checkpoints/")
+  # 3M master library (dataset repo)
+  hf_hub_download(repo_id="malekpouri/CRISPGen-Checkpoints",
+                  filename="CRISPGen_Mass_Pool.zip",
+                  repo_type="dataset", local_dir="report/")
   EOF
 
-  # Option B — Direct wget (after Zenodo DOI is assigned)
-  wget -P checkpoints/ https://zenodo.org/records/CRISPGen/<file>
+  # Option B — Direct download from Zenodo
+  wget -P checkpoints/ https://zenodo.org/records/21428641/files/rl_v2_generator.pt
+  wget -P checkpoints/ https://zenodo.org/records/21428641/files/on_target_critic.pt
+  wget -P checkpoints/ https://zenodo.org/records/21428641/files/final_biomimetic_discriminator.pt
+  wget -P checkpoints/ https://zenodo.org/records/21428641/files/X_dnabert.npz
+  wget -P report/      https://zenodo.org/records/21428641/files/CRISPGen_Mass_Pool.zip
 
 ────────────────────────────────────────────────────────────────────────────
 PLACEMENT
 ────────────────────────────────────────────────────────────────────────────
 
-  Place all four files in this directory (checkpoints/) before running:
+  Place all four checkpoint files in this directory (checkpoints/) before running:
 
     python mass_production_generator.py --total 1000 --batch 128
     python train_reinforcement_loop_v2.py   # fine-tuning / retraining
@@ -61,12 +79,22 @@ PLACEMENT
   and --embeddings CLI flags where available.
 
 ────────────────────────────────────────────────────────────────────────────
-SHA-256 CHECKSUMS  (to be populated after upload)
+SHA-256 CHECKSUMS
 ────────────────────────────────────────────────────────────────────────────
 
-  rl_v2_generator.pt                <sha256 pending>
-  on_target_critic.pt               <sha256 pending>
-  final_biomimetic_discriminator.pt <sha256 pending>
-  X_dnabert.npz                     <sha256 pending>
+  2ffa2d808b78b6651a9e1cd4b7c11b4002c81afe0a330c1e1b1bc45b328f5889  rl_v2_generator.pt
+  9258814f151c2334ae3c760514836f598832ffeadbf3f6d678bbfe5289c50790  on_target_critic.pt
+  c1876e8b7ff1aabc10b1331aa6d258ab23fb13d08faa6c92d9f6b7af76e2b793  final_biomimetic_discriminator.pt
+  7c5ef88287d2007b0753ed90d97261fe46f7e66a8000db519e94e5bda9b3bca1  X_dnabert.npz
+  a1881baecf4a947fd762b97793689803cc6f06e0c8907dd9d86fe8c04a99cdd3  CRISPGen_Mass_Pool.zip
+
+  Verify after download with:
+    sha256sum -c <<'SUMS'
+    2ffa2d808b78b6651a9e1cd4b7c11b4002c81afe0a330c1e1b1bc45b328f5889  rl_v2_generator.pt
+    9258814f151c2334ae3c760514836f598832ffeadbf3f6d678bbfe5289c50790  on_target_critic.pt
+    c1876e8b7ff1aabc10b1331aa6d258ab23fb13d08faa6c92d9f6b7af76e2b793  final_biomimetic_discriminator.pt
+    7c5ef88287d2007b0753ed90d97261fe46f7e66a8000db519e94e5bda9b3bca1  X_dnabert.npz
+    a1881baecf4a947fd762b97793689803cc6f06e0c8907dd9d86fe8c04a99cdd3  CRISPGen_Mass_Pool.zip
+    SUMS
 
 ────────────────────────────────────────────────────────────────────────────
