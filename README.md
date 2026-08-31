@@ -5,6 +5,8 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.1016/j.compbiolchem.2026.109328"><img src="https://img.shields.io/badge/DOI-10.1016%2Fj.compbiolchem.2026.109328-blue.svg" alt="Article DOI"/></a>
+  <a href="https://doi.org/10.1016/j.compbiolchem.2026.109328"><img src="https://img.shields.io/badge/Published-Comput.%20Biol.%20Chem.%202026-b31b1b.svg" alt="Published in Computational Biology and Chemistry"/></a>
   <a href="https://github.com/malekpouri/CRISPGen/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"/></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+"/></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch 2.1+"/></a>
@@ -13,6 +15,10 @@
 </p>
 
 > **CRISPGen** is a deep generative framework that directly co-optimizes on-target efficiency and off-target safety in CRISPR guide RNA design through end-to-end Dual-Critic Reinforcement Learning — synthesizing novel sgRNA sequences *de novo*, without exhaustive genomic enumeration. On-target viability of the generated pool is corroborated by an independent external CRISPRon screen (see the manuscript's reward-saturation analysis).
+
+> 📄 **Published** in *Computational Biology and Chemistry* (Elsevier), 2026, article 109328.
+> Malekpouri M., Lotfi S. **DOI: [10.1016/j.compbiolchem.2026.109328](https://doi.org/10.1016/j.compbiolchem.2026.109328)**.
+> If you use CRISPGen, please cite the article (see [Citation](#citation)).
 
 ---
 
@@ -292,7 +298,7 @@ committed to this Git repository.
 
 ## Citation
 
-If you use CRISPGen in your research, please cite the manuscript and the archived
+If you use CRISPGen in your research, please cite the published article and the archived
 software/data (Zenodo):
 
 ```bibtex
@@ -303,7 +309,9 @@ software/data (Zenodo):
   author  = {Malekpouri, Mohammad and Lotfi, Somayeh},
   journal = {Computational Biology and Chemistry},
   year    = {2026},
-  note    = {Under review}
+  pages   = {109328},
+  doi     = {10.1016/j.compbiolchem.2026.109328},
+  url     = {https://doi.org/10.1016/j.compbiolchem.2026.109328}
 }
 
 @dataset{crispgen_checkpoints_2026,
